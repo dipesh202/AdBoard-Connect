@@ -1,0 +1,125 @@
+.compare-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: var(--border-radius-sm);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+  position: relative;
+}
+
+.compare-button:hover:not(.disabled) {
+  background: var(--bg-secondary);
+  color: var(--primary-teal);
+  transform: translateY(-1px);
+}
+
+.compare-button.in-compare {
+  color: var(--primary-teal);
+  background: var(--primary-teal-light);
+}
+
+.compare-button.in-compare:hover {
+  color: var(--primary-teal-dark);
+  background: var(--primary-teal);
+}
+
+.compare-button.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.compare-button.small {
+  padding: 0.25rem;
+}
+
+.compare-button.large {
+  padding: 0.75rem;
+}
+
+/* Compare count badge */
+.compare-count {
+  position: absolute;
+  top: -0.25rem;
+  right: -0.25rem;
+  background: var(--accent-orange);
+  color: white;
+  font-size: 0.625rem;
+  font-weight: 600;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  animation: pulse 0.3s ease;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Animation for compare action */
+.compare-button:active:not(.disabled) {
+  transform: scale(0.95);
+}
+
+.compare-button.in-compare svg {
+  animation: compareAdded 0.3s ease;
+}
+
+@keyframes compareAdded {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Tooltip-like effect */
+.compare-button::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gray-800);
+  color: white;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--border-radius-sm);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 1000;
+  max-width: 200px;
+  text-align: center;
+}
+
+.compare-button:hover::after {
+  opacity: 1;
+}
+
+/* Dark mode adjustments */
+[data-theme="dark"] .compare-button:hover:not(.disabled) {
+  background: var(--bg-secondary);
+}
+
+[data-theme="dark"] .compare-button.in-compare {
+  background: var(--primary-teal-dark);
+}
+
+[data-theme="dark"] .compare-button.in-compare:hover {
+  background: var(--primary-teal);
+}
+
+[data-theme="dark"] .compare-button::after {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}

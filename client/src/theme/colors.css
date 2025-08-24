@@ -1,0 +1,191 @@
+/* Mumbai Billboard Platform - Unified Color Theme */
+
+:root {
+  /* === PRIMARY BRAND COLORS === */
+  --primary-blue: #1e3cff;
+  --primary-blue-light: #4d8aff;
+  --primary-blue-dark: #0f2acc;
+  --secondary-teal: #18bc9c;
+  --secondary-teal-light: #4dd4b8;
+  --secondary-teal-dark: #0e9d82;
+  
+  /* === ACCENT COLORS === */
+  --accent-orange: #ff6b35;
+  --accent-orange-light: #ff8a5c;
+  --accent-orange-dark: #e55a2b;
+  --accent-green: #4ade80;
+  --accent-green-light: #6ee7a0;
+  --accent-green-dark: #22c55e;
+  
+  /* === NEUTRAL COLORS === */
+  --white: #ffffff;
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e1;
+  --gray-400: #94a3b8;
+  --gray-500: #64748b;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-800: #1e293b;
+  --gray-900: #0f172a;
+  
+  /* === SEMANTIC COLORS === */
+  --success: #10b981;
+  --success-light: #34d399;
+  --success-dark: #059669;
+  --warning: #f59e0b;
+  --warning-light: #fbbf24;
+  --warning-dark: #d97706;
+  --error: #ef4444;
+  --error-light: #f87171;
+  --error-dark: #dc2626;
+  --info: #3b82f6;
+  --info-light: #60a5fa;
+  --info-dark: #2563eb;
+  
+  /* === HERO BACKGROUND === */
+  --bg-hero: linear-gradient(135deg, #02060f 0%, #0a192f 100%);
+  
+  /* === GRADIENTS === */
+  --gradient-primary: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-light) 100%);
+  --gradient-secondary: linear-gradient(135deg, var(--secondary-teal) 0%, var(--secondary-teal-light) 100%);
+  --gradient-accent: linear-gradient(135deg, var(--accent-orange) 0%, var(--accent-orange-light) 100%);
+  --gradient-success: linear-gradient(135deg, var(--success) 0%, var(--success-light) 100%);
+  --gradient-hero: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-teal) 50%, var(--accent-orange) 100%);
+  --gradient-card: linear-gradient(135deg, var(--white) 0%, var(--gray-50) 100%);
+  
+  /* === LIGHT THEME (DEFAULT) - DARK BLUE SCHEME === */
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-tertiary: #334155;
+  --bg-hero: var(--gradient-hero);
+  --bg-card: #1e293b;
+  --bg-overlay: rgba(15, 23, 42, 0.95);
+  
+  --text-primary: var(--white);
+  --text-secondary: var(--gray-300);
+  --text-tertiary: var(--gray-400);
+  --text-inverse: var(--gray-900);
+  --text-muted: var(--gray-500);
+  
+  --border-primary: var(--gray-600);
+  --border-secondary: var(--gray-500);
+  --border-focus: var(--primary-blue);
+  
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1);
+  --shadow-2xl: 0 25px 50px rgba(0, 0, 0, 0.15);
+  --shadow-primary: 0 10px 30px rgba(30, 60, 255, 0.2);
+  --shadow-secondary: 0 10px 30px rgba(24, 188, 156, 0.2);
+  
+  /* === COMPONENT SPECIFIC === */
+  --navbar-bg: rgba(2, 6, 15, 0.98);
+  --navbar-text: rgba(255, 255, 255, 0.9);
+  --navbar-border: rgba(255, 255, 255, 0.1);
+  
+  --card-bg: #1e293b;
+  --card-border: var(--gray-600);
+  --card-shadow: var(--shadow-md);
+  --card-hover-shadow: var(--shadow-lg);
+  
+  --button-primary-bg: var(--gradient-primary);
+  --button-primary-text: var(--white);
+  --button-primary-hover: var(--primary-blue-dark);
+  
+  --button-secondary-bg: var(--gradient-secondary);
+  --button-secondary-text: var(--white);
+  --button-secondary-hover: var(--secondary-teal-dark);
+  
+  --input-bg: #334155;
+  --input-border: var(--gray-600);
+  --input-focus-border: var(--primary-blue);
+  --input-text: var(--white);
+  --input-placeholder: var(--gray-400);
+  
+  /* === SPACING & LAYOUT === */
+  --border-radius-sm: 6px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 16px;
+  --border-radius-xl: 24px;
+  
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+}
+
+/* === DARK THEME - PURE BLACK SCHEME === */
+[data-theme="dark"] {
+  --bg-primary: #000000;
+  --bg-secondary: #111111;
+  --bg-tertiary: #222222;
+  --bg-card: #111111;
+  --bg-overlay: rgba(0, 0, 0, 0.95);
+  
+  --text-primary: var(--white);
+  --text-secondary: var(--gray-300);
+  --text-tertiary: var(--gray-400);
+  --text-inverse: #000000;
+  --text-muted: var(--gray-500);
+
+  --border-primary: #333333;
+  --border-secondary: #444444;
+
+  --navbar-bg: rgba(0, 0, 0, 0.98);
+  --navbar-text: var(--white);
+  --navbar-border: #333333;
+
+  --card-bg: #111111;
+  --card-border: #333333;
+
+  --input-bg: #222222;
+  --input-border: #444444;
+  --input-text: var(--white);
+  --input-placeholder: var(--gray-500);
+  
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.6);
+  --shadow-2xl: 0 25px 50px rgba(0, 0, 0, 0.7);
+}
+
+/* === UTILITY CLASSES === */
+.bg-primary { background-color: var(--bg-primary); }
+.bg-secondary { background-color: var(--bg-secondary); }
+.bg-tertiary { background-color: var(--bg-tertiary); }
+.bg-card { background-color: var(--bg-card); }
+
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-tertiary { color: var(--text-tertiary); }
+.text-inverse { color: var(--text-inverse); }
+.text-muted { color: var(--text-muted); }
+
+.border-primary { border-color: var(--border-primary); }
+.border-secondary { border-color: var(--border-secondary); }
+.border-focus { border-color: var(--border-focus); }
+
+.shadow-sm { box-shadow: var(--shadow-sm); }
+.shadow-md { box-shadow: var(--shadow-md); }
+.shadow-lg { box-shadow: var(--shadow-lg); }
+.shadow-xl { box-shadow: var(--shadow-xl); }
+.shadow-2xl { box-shadow: var(--shadow-2xl); }
+.shadow-primary { box-shadow: var(--shadow-primary); }
+.shadow-secondary { box-shadow: var(--shadow-secondary); }
+
+.gradient-primary { background: var(--gradient-primary); }
+.gradient-secondary { background: var(--gradient-secondary); }
+.gradient-accent { background: var(--gradient-accent); }
+.gradient-hero { background: var(--gradient-hero); }
+
+.rounded-sm { border-radius: var(--border-radius-sm); }
+.rounded-md { border-radius: var(--border-radius-md); }
+.rounded-lg { border-radius: var(--border-radius-lg); }
+.rounded-xl { border-radius: var(--border-radius-xl); }

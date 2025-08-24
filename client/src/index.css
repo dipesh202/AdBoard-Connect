@@ -1,0 +1,189 @@
+/* Note: Main theme variables are defined in ./theme/colors.css */
+/* Additional theme-specific overrides and compatibility variables */
+
+:root {
+  /* Compatibility variables for existing components */
+  --shadow-sm: var(--shadow-small, 0 1px 3px rgba(0, 0, 0, 0.1));
+  --shadow-md: var(--shadow-medium, 0 4px 6px rgba(0, 0, 0, 0.1));
+  --shadow-lg: var(--shadow-large, 0 10px 15px rgba(0, 0, 0, 0.1));
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Global styles for perfect dark theme */
+* {
+  box-sizing: border-box;
+}
+
+*::selection {
+  background-color: var(--primary-blue);
+  color: var(--white);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar styling for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-blue);
+}
+
+/* Firefox scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-primary) var(--bg-secondary);
+}
+
+/* Form elements dark theme */
+input, textarea, select {
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--input-text);
+  border-radius: var(--border-radius-sm);
+  transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--input-focus-border);
+  box-shadow: 0 0 0 3px rgba(30, 60, 255, 0.1);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--input-placeholder);
+}
+
+/* Button base styles */
+button {
+  border: none;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+button:focus-visible {
+  box-shadow: 0 0 0 3px rgba(30, 60, 255, 0.3);
+}
+
+/* Link styles */
+a {
+  color: var(--primary-blue);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--primary-blue-light);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
+}
+
+/* Global image optimization styles */
+.lazy-image-container {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-secondary, #f5f5f5);
+  border-radius: inherit;
+}
+
+.lazy-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: inherit;
+  transition: opacity 0.3s ease, filter 0.3s ease, transform 0.3s ease;
+}
+
+.lazy-image.loading {
+  opacity: 0.7;
+  filter: blur(2px);
+}
+
+.lazy-image.loaded {
+  opacity: 1;
+  filter: none;
+}
+
+.lazy-image.error {
+  opacity: 0.8;
+  filter: grayscale(0.3);
+}
+
+/* Card image consistency */
+.listing-card .lazy-image-container,
+.billboard-column .lazy-image-container {
+  aspect-ratio: 16/9;
+  border-radius: var(--border-radius-md, 8px);
+}
+
+.listing-image .lazy-image-container {
+  height: 200px;
+  border-radius: var(--border-radius-lg, 12px) var(--border-radius-lg, 12px) 0 0;
+}
+
+.billboard-thumb.lazy-image {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--border-radius-sm, 6px);
+  object-fit: cover;
+}
+
+/* Responsive image improvements */
+@media (max-width: 768px) {
+  .listing-image .lazy-image-container {
+    height: 160px;
+  }
+  
+  .billboard-thumb.lazy-image {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .listing-image .lazy-image-container {
+    height: 140px;
+  }
+  
+  .billboard-thumb.lazy-image {
+    width: 40px;
+    height: 40px;
+  }
+}

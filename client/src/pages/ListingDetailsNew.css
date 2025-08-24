@@ -1,0 +1,133 @@
+/* Reviews Section Styles */
+.reviews-section {
+  padding: 25px;
+  background: var(--card-bg);
+  border-radius: var(--border-radius-xl);
+  border: 1px solid var(--card-border);
+  margin: 20px 0;
+}
+
+.reviews-section h3 {
+  margin: 0 0 20px 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.review-item {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.review-item:last-child {
+  border-bottom: none;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.reviewer-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.review-stars {
+  display: flex;
+  gap: 2px;
+}
+
+.review-text {
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 8px 0;
+}
+
+.review-time {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  opacity: 0.7;
+}
+
+/* Better image alignment */
+.main-image-container {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+.main-image {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Image section layout */
+.image-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Booking section in left column */
+.image-section .booking-section {
+  width: 100%;
+  max-width: 500px;
+}
+
+/* Reviews section in left column */
+.image-section .reviews-section {
+  width: 100%;
+  max-width: 500px;
+}
+
+/* Improved grid layout */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  border: 1px solid var(--border-primary);
+}
+
+/* Better responsive design */
+@media (max-width: 1024px) {
+  .listing-container {
+    grid-template-columns: 1fr !important;
+    gap: 30px;
+    padding: 0 15px;
+  }
+  
+  .image-section {
+    position: static;
+  }
+  
+  .main-image {
+    height: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .date-inputs {
+    grid-template-columns: 1fr;
+  }
+}

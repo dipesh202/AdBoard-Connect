@@ -1,0 +1,86 @@
+/* Navbar styles with semi-transparent black background */
+.sticky-navbar {
+  /* Layout */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 2rem;
+  height: 70px;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+  
+  /* Visual - Black faded overlay that blends with hero */
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+  
+  /* Typography */
+  color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  
+  /* Positioning */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect for nav items */
+.sticky-navbar a {
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  outline: none;
+}
+
+.sticky-navbar a:hover {
+  color: #60a5fa;
+}
+
+.sticky-navbar a:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Remove focus outline from all navbar elements */
+.sticky-navbar *:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.sticky-navbar button:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+
+.cart-link {
+  position: relative;
+  display: inline-block;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  background: var(--error);
+  color: var(--text-inverse, #fff);
+  border-radius: 50%;
+  padding: 2px 7px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  box-shadow: var(--shadow-sm);
+  z-index: 1;
+  min-width: 22px;
+  text-align: center;
+  line-height: 1.3;
+  pointer-events: none;
+}

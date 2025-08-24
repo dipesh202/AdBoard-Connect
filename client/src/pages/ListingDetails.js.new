@@ -1,0 +1,233 @@
+import React, { useState, useEffect } from 'react';
+import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useCart } from './CartContext';
+import { useBillboards } from './BillboardContext';
+import './ListingDetails.css';
+
+function ListingDetails() {
+  const { id } = useParams();
+  const { addToCart } = useCart();
+  const navigate = useNavigate();
+  const { billboards } = useBillboards();
+  
+  const [listing, setListing] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
+
+  // Calculate days between dates
+  const calculateDays = () => {
+    if (!startDate || !endDate) return 0;
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+    return Math.ceil((end - start) / (1000 * 60 * 60 * 24));
+  };
+
+  // Format price
+  const formatPrice = (price) => {
+    return new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      maximumFractionDigits: 0
+    }).format(price);
+  };
+
+  // Fetch listing details from local data
+  useEffect(() => {
+    const fetchListing = () => {
+      try {
+        setLoading(true);
+        setError(null);
+        
+        // Find billboard by ID from local data
+        const billboard = billboards.find(b => b.id.toString() === id);
+        
+        if (!billboard) {
+          setError('Listing not found');
+          setLoading(false);
+          return;
+        }
+        
+        // Convert billboard to listing format
+        const listingData = {
+          id: billboard.id,
+          title: billboard.name,
+          description: billboard.description || 'Premium billboard location with high visibility.',
+          price: billboard.price || '₹25,000/day',
+          size: '20ft x 10ft',
+          location: billboard.location,
+          impressions: billboard.impressions || '50,000+ daily',
+          image: billboard.image_url || '/billboard-images/charlie-deets-fSF9Ymg6SlA-unsplash.jpg',
+          rating: billboard.rating || 4.5,
+          totalRatings: billboard.review_count || 12
+        };
+        
+        setListing(listingData);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchListing();
+  }, [id, billboards]);
+
+  if (loading) {
+    return (
+      <div className="loading-container">
+        <div className="spinner"></div>
+        <p>Loading listing details...</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="error-message">
+        <p>{error}</p>
+        <button onClick={() => navigate('/listings')} className="back-button">
+          Back to Listings
+        </button>
+      </div>
+    );
+  }
+
+  if (!listing) {
+    return (
+      <div className="not-found">
+        <h2>Listing not found</h2>
+        <p>The requested listing could not be found.</p>
+        <button onClick={() => navigate('/listings')} className="back-button">
+          Back to Listings
+        </button>
+      </div>
+    );
+  }
+
+  const days = calculateDays();
+  const pricePerDay = parseFloat(listing.price.replace(/[^0-9.]/g, ''));
+  const totalPrice = days * pricePerDay;
+
+  return (
+    <div className="listing-detail-container">
+      <div className="breadcrumb">
+        <Link to="/">Home</Link>
+        <span> / </span>
+        <Link to="/listings">Listings</Link>
+        <span> / </span>
+        <span>{listing.title}</span>
+      </div>
+      
+      <div className="listing-header">
+        <h1>{listing.title}</h1>
+        <div className="listing-location">
+          <span className="location-icon">📍</span> {listing.location}
+        </div>
+        <div className="listing-rating">
+          {[1, 2, 3, 4, 5].map((star) => (
+            <span 
+              key={star}
+              className={`star ${star <= Math.round(listing.rating) ? 'active' : ''}`}
+            >
+              {star <= Math.round(listing.rating) ? '★' : '☆'}
+            </span>
+          ))}
+          <span className="rating-text">
+            {listing.rating.toFixed(1)} ({listing.totalRatings} reviews)
+          </span>
+        </div>
+      </div>
+      
+      <div className="listing-content">
+        <div className="listing-gallery">
+          <div className="main-image">
+            <img 
+              src={listing.image} 
+              alt={listing.title} 
+              className="listing-image"
+            />
+          </div>
+        </div>
+        
+        <div className="listing-details">
+          <div className="detail-card">
+            <h3>Details</h3>
+            <div className="detail-row">
+              <span className="detail-label">Price:</span>
+              <span className="detail-value price">{listing.price}</span>
+            </div>
+            <div className="detail-row">
+              <span className="detail-label">Size:</span>
+              <span className="detail-value">{listing.size}</span>
+            </div>
+            <div className="detail-row">
+              <span className="detail-label">Daily Impressions:</span>
+              <span className="detail-value">{listing.impressions}</span>
+            </div>
+            
+            <div className="description">
+              <h4>Description</h4>
+              <p>{listing.description}</p>
+            </div>
+            
+            <div className="booking-form">
+              <h4>Book This Billboard</h4>
+              <div className="form-group">
+                <label>Start Date</label>
+                <input 
+                  type="date" 
+                  value={startDate}
+                  onChange={(e) => setStartDate(e.target.value)}
+                  min={new Date().toISOString().split('T')[0]}
+                />
+              </div>
+              <div className="form-group">
+                <label>End Date</label>
+                <input 
+                  type="date" 
+                  value={endDate}
+                  onChange={(e) => setEndDate(e.target.value)}
+                  min={startDate || new Date().toISOString().split('T')[0]}
+                  disabled={!startDate}
+                />
+              </div>
+              
+              {days > 0 && (
+                <div className="booking-summary">
+                  <div className="summary-row">
+                    <span>{days} days × {listing.price}</span>
+                    <span>{formatPrice(pricePerDay * days)}</span>
+                  </div>
+                  <div className="summary-total">
+                    <span>Total</span>
+                    <span>{formatPrice(totalPrice)}</span>
+                  </div>
+                </div>
+              )}
+              
+              <button 
+                className="book-now-button"
+                disabled={!startDate || !endDate}
+                onClick={() => {
+                  addToCart({
+                    ...listing,
+                    startDate,
+                    endDate,
+                    totalPrice
+                  });
+                  navigate('/cart');
+                }}
+              >
+                {startDate && endDate ? 'Book Now' : 'Select Dates to Book'}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default ListingDetails;
