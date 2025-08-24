@@ -1,0 +1,40 @@
+{
+  "name": "adboard-connect",
+  "version": "1.0.0",
+  "description": "Comprehensive billboard advertising platform connecting brands with billboard owners",
+  "main": "server/index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd server && npm start",
+    "client": "cd client && npm start",
+    "build": "cd client && npm run build",
+    "install-deps": "npm install && cd client && npm install && cd ../server && npm install",
+    "heroku-postbuild": "cd client && npm install && npm run build"
+  },
+  "keywords": [
+    "billboard",
+    "advertising",
+    "react",
+    "nodejs",
+    "mongodb",
+    "razorpay",
+    "platform"
+  ],
+  "author": "AdBoard Connect Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/adboard-connect.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/adboard-connect/issues"
+  },
+  "homepage": "https://github.com/yourusername/adboard-connect#readme",
+  "devDependencies": {
+    "concurrently": "^7.6.0"
+  }
+}
